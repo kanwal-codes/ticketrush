@@ -147,6 +147,25 @@ take a minute for a new payment to be searchable. Cards that demand extra authen
 because this app has no step to complete one. To go back to the mock provider: `fly secrets unset -a ticketrush-api
 STRIPE_SECRET_KEY` and redeploy the web app with the key emptied.
 
+## Real events from Ticketmaster (weekly import)
+
+Once a week (Mondays, 06:00 UTC) the API can copy upcoming Ticketmaster events into the catalog, so the demo shows real
+listings. They are ordinary events with a seat map and the mock payment provider, labelled "Demo booking, not a real
+ticket", each with the seller's own picture and a link to its real page. Pictures are not downloaded: the address is
+stored with the event and the browser loads it from the seller (the web app's security policy allows only
+`*.ticketm.net`, `*.ticketmaster.com` and `*.ticketweb.com`). Events that started more than a day ago are removed, along
+with their demo orders and their picture address. It is off until a key is set.
+
+1. Get a free Consumer Key at <https://developer.ticketmaster.com> (5,000 calls a day; the import uses a handful a week).
+2. Put it on the API: `fly secrets set -a ticketrush-api TICKETMASTER_CONSUMER_KEY='...'`. This restarts the API, and the
+   first import runs two minutes later if no imported events exist yet.
+3. Optional settings (environment variables or `application.properties`): `ticketrush.ticketmaster.cities` (default
+   Toronto, Montreal, Vancouver), `per-city` (15, spread over the window in ten-day slices so events are not all from the next few days), `days-ahead` (60) and `cron`.
+
+Imported events are published, and a published event cannot be edited, so one that changes at Ticketmaster is not
+updated; it goes when its date passes and the next import brings the current version. Check Ticketmaster's current API
+terms before showing their listings publicly. To turn it off: `fly secrets unset -a ticketrush-api TICKETMASTER_CONSUMER_KEY`.
+
 ## The contact address
 
 The contact page shows an email address if the web build has one: set `VITE_SUPPORT_EMAIL` under `[build.args]` in

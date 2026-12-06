@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef } from 'react'
 import { Link, useLocation } from 'react-router'
 import { useEventsById } from '../../api/queries'
 import type { MyTicket, PosterView } from '../../api/types'
+import { DemoNotice } from '../../components/DemoNotice'
 import { WalletSkeleton } from '../../components/PageSkeletons'
 import { eventTheme } from '../../lib/eventTheme'
 import { Notice } from '../../components/Notice'
@@ -71,6 +72,7 @@ export function TicketsPage() {
                   </Notice>
                 </header>
               )}
+              {event && <DemoNotice event={event} />}
               {event ? (
                 <ul className="stubs">
                   {list.map((t, i) => (

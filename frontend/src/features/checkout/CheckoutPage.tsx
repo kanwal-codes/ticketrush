@@ -1,3 +1,4 @@
+import { DemoNotice } from '../../components/DemoNotice'
 import { Poster } from '../../components/Poster'
 import { ErrorScreen } from '../../components/ErrorScreen'
 import { Notice } from '../../components/Notice'
@@ -249,6 +250,7 @@ function CheckoutBody({ event, hold }: { event: EventDetail; hold: HoldView }) {
       <p className="checkout__eyebrow">Review your order / Payment</p>
       <h1>Make it official.</h1>
       <p className="checkout__lead">Check the event, seats, and total before you pay.</p>
+      <DemoNotice event={event} />
 
       <div className="checkout__layout">
         <form className="checkout__form" onSubmit={(e) => void submit(e)} noValidate aria-label="Contact and card">

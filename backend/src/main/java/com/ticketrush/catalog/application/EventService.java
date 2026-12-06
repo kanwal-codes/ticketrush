@@ -102,6 +102,17 @@ public class EventService {
 	}
 
 	/**
+	 * Creates and publishes an event pulled in from an outside listing, in one transaction, so a failure cannot leave
+	 * a half-made event that the next import would make again. The unique index on (source, id) rejects a duplicate.
+	 */
+	@Transactional
+	public EventRef createImported(long organizerId, NewEvent cmd, String source, String externalId, String sourceUrl) {
+		EventRef draft = create(organizerId, cmd);
+		events.getReferenceById(draft.id()).markImported(source, externalId, sourceUrl);
+		return publish(organizerId, draft.id());
+	}
+
+	/**
 	 * Replaces a draft with a new version of itself, under the same rules as creating one. Only a draft can be
 	 * changed: once it is published guests have seen it and may hold seats, so it is cancelled and remade instead.
 	 */
