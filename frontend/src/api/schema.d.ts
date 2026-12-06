@@ -982,6 +982,8 @@ export interface components {
             availableSeats: number;
             waitingRoom: boolean;
             cancelled: boolean;
+            sourceName?: string | null;
+            sourceUrl?: string | null;
         };
         TierView: {
             /** Format: int64 */

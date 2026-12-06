@@ -71,6 +71,16 @@ public class Event {
 	@Column(name = "poster_image")
 	private String posterImage;
 
+	/** Set for an event pulled in from an outside listing: which listing, its id there, and the link to the real page. */
+	@Column(name = "external_source")
+	private String externalSource;
+
+	@Column(name = "external_id")
+	private String externalId;
+
+	@Column(name = "source_url")
+	private String sourceUrl;
+
 	@Column(name = "queue_enabled", nullable = false)
 	private boolean queueEnabled;
 
@@ -172,6 +182,20 @@ public class Event {
 
 	public EventStatus getStatus() {
 		return status;
+	}
+
+	public void markImported(String source, String externalId, String sourceUrl) {
+		this.externalSource = source;
+		this.externalId = externalId;
+		this.sourceUrl = sourceUrl;
+	}
+
+	public String getExternalSource() {
+		return externalSource;
+	}
+
+	public String getSourceUrl() {
+		return sourceUrl;
 	}
 
 	public String getPosterImage() {

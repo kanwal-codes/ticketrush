@@ -39,6 +39,8 @@ Selling tickets is easy until ten thousand people arrive in the same second. Tic
 | **A card is never charged twice** | Money never moves inside a database transaction. Three independent layers instead: the client's idempotency key, one live order per seat hold, and a key derived from the order at the payment provider | 10 identical requests at once produce one order and one charge. A timeout is resolved later by a reconciler that looks the charge up, never by blind retry. [ADR 0003](docs/adr/0003-checkout-and-payments.md) |
 | **A confirmation is never lost or duplicated** | Paying writes an outbox row in the same transaction as the payment. A relay delivers each row to idempotent listeners and retries failures | Killing the relay mid-delivery and restarting it delivers each confirmation exactly once. [ADR 0003](docs/adr/0003-checkout-and-payments.md) |
 
+The demo can also show real listings: a weekly job copies upcoming Ticketmaster events into the catalog as demo bookings, labelled as such and linked to the real page ([how to turn it on](docs/deploy.md#real-events-from-ticketmaster-weekly-import)).
+
 The product around those guarantees is complete: sign-in and account recovery, an event and seat catalog, an organizer console with live sales and a door scanner, ticket QR codes, cancellations with automatic refunds, transactional email, and a plain-words screen for every state the backend can produce. [docs/features.md](docs/features.md) lists each area with the test that backs it, and [docs/edge-cases.md](docs/edge-cases.md) catalogues every declined card, timeout, dropped connection and expired token the app is tested against.
 
 ## Architecture

@@ -4,6 +4,7 @@ import { keys, useEvent } from '../../api/queries'
 import type { EventDetail, TierView } from '../../api/types'
 import { NotFound } from '../../app/RouteError'
 import { Countdown } from '../../components/Countdown'
+import { DemoNotice } from '../../components/DemoNotice'
 import { EventSkeleton } from '../../components/PageSkeletons'
 import { Poster } from '../../components/Poster'
 import { HOLD_MINUTES } from '../../lib/constants'
@@ -86,6 +87,8 @@ function EventDetails({ event }: { event: EventDetail }) {
               </button>
             )}
           </section>
+
+          <DemoNotice event={event} />
 
           {/* A cancelled event has nothing to buy, so no prices or seats left are shown for it. */}
           {!event.cancelled && (
