@@ -38,7 +38,10 @@ class ConfirmationNotifier {
 		if (emails.existsByOrderIdAndKind(event.orderId(), SentEmail.CONFIRMATION)) {
 			return;
 		}
-		TicketOrder order = orders.findById(event.orderId()).orElseThrow();
+		TicketOrder order = orders.findById(event.orderId()).orElse(null);
+		if (order == null) {
+			return; // nothing to confirm for an order that does not exist; other listeners still run
+		}
 		User user = users.findById(event.userId()).orElseThrow();
 		int count = tickets.findByOrderIdOrderById(order.getId()).size();
 		String body = "Hi %s, your order %s is confirmed: %d ticket%s, %s in total. Your tickets are in your account."
