@@ -75,7 +75,7 @@ describe('TicketsPage', () => {
     renderRoute('/tickets', { paid: { reference: 'TR-ABC123', totalCents: 20640 } })
 
     const heading = await screen.findByRole('heading', { name: 'You are going!' })
-    expect(heading).toHaveFocus()
+    await waitFor(() => expect(heading).toHaveFocus()) // focus moves in an effect, which can land just after the heading appears
     expect(screen.getAllByText('TR-ABC123').length).toBeGreaterThan(0)
     expect(screen.getByText(/Total paid: \$206\.40/)).toBeInTheDocument()
   })
