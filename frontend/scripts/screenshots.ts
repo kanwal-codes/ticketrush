@@ -24,7 +24,7 @@ const description = 'Mira Okafor brings the Afterlight Tour to Halden Hall for o
 const afterlight = { title: 'Afterlight Tour', artist: 'Mira Okafor', description, poster, sections: hall, startsInDays: 40 }
 
 const [me] = await createGuests(1)
-const browser = await chromium.launch()
+const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL }) // e.g. BROWSER_CHANNEL=chrome to use an installed Chrome
 
 async function shoot(name: string, width: number, height: number, run: (page: Page) => Promise<void>, token = me!.token) {
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: width < 600 ? 2 : 1 })
@@ -101,6 +101,7 @@ await shoot('seats', 1280, 1000, async (page) => {
   await page.getByRole('heading', { name: 'Stalls' }).waitFor()
   await chooseFree(page, 'E', 2)
   await page.getByText('$206.40').first().waitFor()
+  await page.evaluate(() => window.scrollTo(0, 0)) // choosing seats scrolls the page; show the top of it
   await page.waitForTimeout(900) // the totals roll into place; let them settle
 })
 
@@ -175,6 +176,7 @@ await shoot('error-load', 1280, 700, async (page) => {
   await page.route('**/api/events?*', (route) => route.fulfill({ status: 503, contentType: 'application/problem+json', body: '{"title":"Unavailable","status":503}' }))
   await page.goto(`${WEB}/`)
   await page.getByRole('alert').waitFor()
+  await page.getByRole('alert').scrollIntoViewIfNeeded() // the message sits below the fold of a 700px picture
   await page.waitForTimeout(700)
 })
 
